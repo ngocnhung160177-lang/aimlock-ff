@@ -1,1 +1,9 @@
-{"name":"aimlock-ff-key-site","version":"1.0.0","type":"module","dependencies":{"@netlify/blobs":"^8.1.0"}}
+{
+  "name": "aimlock-ff-netlify",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0"
+  }
+}

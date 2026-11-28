@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WEB ĐỘ NHẠY • AIMLOCK FF</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080d18;color:#eef6ff;font:16px system-ui}.wrap{max-width:620px;margin:auto;padding:22px 16px 40px}.panel{background:#101a2c;border:1px solid #1d4165;border-radius:18px;padding:18px;margin:14px 0}h1{font-size:24px;color:#59dfff;margin:8px 0}h2{font-size:18px;margin:0 0 12px}.sub,.muted{color:#91a9c8;font-size:13px;line-height:1.5}label{display:block;font-size:14px;margin:13px 0 5px}select,input,button{width:100%;padding:13px;border-radius:11px;font:inherit}select,input{background:#081321;color:white;border:1px solid #315779}button{border:0;margin-top:10px;font-weight:850;color:#00111c;background:linear-gradient(100deg,#00d9ed,#347cff)}.secondary{background:#263750;color:white}.result{padding:11px 0;border-bottom:1px solid #263750;display:flex;justify-content:space-between;gap:12px}.result b{color:#6be7ff}.hidden{display:none}.range{display:flex;align-items:center;gap:10px}.range input{padding:0}.range output{min-width:35px;text-align:right;color:#6be7ff;font-weight:800}.warn{color:#ffcf79;font-size:12px;line-height:1.5}
+
+.feedback-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.feedback-btn{margin:0;background:#172942;border:1px solid #315779;color:#eaf6ff;min-height:48px}
+.feedback-btn.selected{background:linear-gradient(100deg,#00d9ed,#347cff);color:#00111c;border-color:#5deaff}
+#feedbackResult{margin-top:13px;line-height:1.5}
+button:disabled{opacity:.45;filter:grayscale(1)}
+</style>
+</head>
+<body><main class="wrap">
+<header><p class="sub">AIMLOCK FREE FIRE • BLUE NEON</p><h1>🔥 WEB ĐỘ NHẠY KÉO TÂM HEADSHOT 🔥</h1><p class="sub">Chọn thiết bị và kiểu kéo để nhận bộ thông số tham khảo, sau đó tự nhập trong cài đặt game.</p></header>
+<section class="panel">
+<h2>1. Chọn thiết bị</h2>
+<label for="brand">Dòng máy</label><select id="brand">
+<option>iPhone</option><option>iPad</option><option>Samsung</option><option>OPPO</option><option>vivo</option><option>Xiaomi</option><option>Redmi</option><option>Realme</option><option>Huawei</option><option>OnePlus</option><option>Google Pixel</option><option>Khác / tự nhập</option>
+</select>
+<label for="model">Tên máy</label><input id="model" list="models" placeholder="Ví dụ: iPhone 18 Pro Max">
+<datalist id="models">
+<option value="iPhone 18 Pro Max"><option value="iPhone 17 Pro Max"><option value="iPhone 16 Pro Max"><option value="iPhone 16 Pro"><option value="iPhone 15 Pro Max"><option value="iPhone 14 Pro Max"><option value="iPad Pro 13-inch"><option value="iPad Air"><option value="Samsung Galaxy S26 Ultra"><option value="Samsung Galaxy S25 Ultra"><option value="Samsung Galaxy A56"><option value="OPPO A5 Pro"><option value="OPPO Reno 14"><option value="OPPO Find X8 Pro"><option value="vivo V50"><option value="vivo X200 Pro"><option value="Xiaomi 15 Ultra"><option value="Redmi Note 14 Pro+"><option value="POCO X7 Pro"><option value="Realme GT 7 Pro"><option value="Huawei Pura 80 Pro"><option value="OnePlus 13"><option value="Google Pixel 10 Pro">
+</datalist>
+<p class="muted">Có thể nhập tên bất kỳ nếu máy chưa có trong danh sách.</p>
+</section>
+<section class="panel">
+<h2>2. Tùy chỉnh cảm giác kéo</h2>
+<label for="style">Kiểu kéo tâm</label><select id="style"><option value="light">Nhẹ tâm – vuốt ngắn</option><option value="balanced" selected>Cân bằng – dễ kiểm soát</option><option value="slow">Chậm – ưu tiên chống lố</option></select>
+<label for="over">Mức hạn chế lố tâm</label><div class="range"><input id="over" type="range" min="1" max="5" value="3"><output id="overVal">3</output></div>
+<label for="heavy">Mức giảm cảm giác nặng tâm</label><div class="range"><input id="heavy" type="range" min="1" max="5" value="3"><output id="heavyVal">3</output></div>
+<label for="swipe">Tốc độ vuốt</label><select id="swipe"><option value="slow">Vuốt chậm</option><option value="normal" selected>Vuốt vừa</option><option value="fast">Vuốt nhanh</option></select>
+</section>
+<section class="panel">
+<h2>3. Nút bắn & DPI</h2>
+<label for="fireSize">Kích thước nút bắn (%)</label>
+<div class="range"><input id="fireSize" type="range" min="35" max="65" value="48"><output id="fireSizeVal">48</output></div>
+<label for="iosCursor">iOS – Con trỏ trượt (mức tham khảo)</label>
+<div class="range"><input id="iosCursor" type="range" min="1" max="100" value="50"><output id="iosCursorVal">50</output></div>
+<p class="muted">Trên iPhone/iPad không có mục DPI Android tương đương; mục này chỉ ghi lại mức con trỏ trượt bạn chọn nếu có sử dụng tính năng hỗ trợ phù hợp.</p>
+<label for="androidWidth">Android – Độ rộng nhỏ nhất (dp)</label>
+<div class="range"><input id="androidWidth" type="range" min="1" max="700" value="360"><output id="androidWidthVal">360</output></div>
+<p class="warn">Độ rộng nhỏ nhất Android là thiết lập hiển thị (dp), không phải DPI phần cứng. Thay đổi giá trị cao có thể làm chữ và giao diện rất nhỏ; hãy ghi lại giá trị gốc trước khi chỉnh.</p>
+</section>
+<section class="panel">
+<h2>4. Bộ độ nhạy đề xuất</h2>
+<button id="generate">TẠO ĐỘ NHẠY</button>
+<div id="output" class="hidden">
+<div id="deviceLabel" class="sub"></div>
+<div id="values"></div>
+<button id="copy">SAO CHÉP THÔNG SỐ</button>
+<button id="again" class="secondary">TẠO LẠI</button>
+</div>
+</section>
+
+<section class="panel" id="feedbackPanel">
+<h2>5. Sau khi test độ nhạy trên huấn luyện, bạn cảm thấy thế nào?</h2>
+<p class="muted">Chọn cảm giác gần đúng nhất sau vài lượt thử.</p>
+<div class="feedback-grid">
+<button type="button" class="feedback-btn" data-feel="nang">NẶNG TÂM</button>
+<button type="button" class="feedback-btn" data-feel="lo">LỐ TÂM</button>
+<button type="button" class="feedback-btn" data-feel="lac">LẠC ĐẠN</button>
+<button type="button" class="feedback-btn" data-feel="vang">FULL VÀNG</button>
+<button type="button" class="feedback-btn" data-feel="truot">TRƯỢT ĐỊCH</button>
+<button type="button" class="feedback-btn" data-feel="ngon">NGON QUÁ 🤑</button>
+</div>
+<div id="feedbackResult" class="muted" aria-live="polite">Bạn chưa chọn cảm nhận.</div>
+<button type="button" id="confirmFeedback" disabled>XÁC NHẬN CẢM NHẬN & TẠO ĐỘ NHẠY MỚI</button>
+<div id="nextSensitivity" class="hidden" style="margin-top:14px">
+  <h2>Độ nhạy điều chỉnh lần tiếp theo</h2>
+  <div id="nextValues"></div>
+  <button type="button" id="copyNext" class="secondary">SAO CHÉP ĐỘ NHẠY MỚI</button>
+</div>
+</section>
+
+<p class="warn">Lưu ý: Thông số chỉ là gợi ý khởi điểm, không đảm bảo headshot và không tự điều khiển Free Fire. Kết quả thực tế còn tùy phiên bản game, FPS, cách vuốt và thói quen chơi. Hãy thử ở phòng tập rồi tăng/giảm từng mục 3–5 điểm.</p>
+<p class="sub"><a href="/" style="color:#59dfff">← Quay lại trang chính</a></p>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+["over","heavy","fireSize","iosCursor","androidWidth"].forEach(id=>$(id).addEventListener("input",()=>$(id+"Val").value=$(id).value));
+let latest="";
+function make(){
+ const brand=$("brand").value, model=$("model").value.trim()||brand, style=$("style").value;
+ const over=+$("over").value, heavy=+$("heavy").value, swipe=$("swipe").value;
+ let base= style==="light"?[190,185,178,170,95,120]:style==="slow"?[170,165,158,145,80,105]:[180,175,168,158,88,112];
+ const speed=swipe==="fast"?5:swipe==="slow"?-5:0;
+ const anti=(over-3)*-3, light=(heavy-3)*3;
+ const vals=base.map((v,i)=>Math.max(50,Math.min(200,Math.round(v+speed+anti+(i<4?light:0)))));
+ const names=["Tổng quan","Red Dot","Ống ngắm 2x","Ống ngắm 4x","Ống ngắm súng ngắm","Nhìn xung quanh"];
+ const fire=+$("fireSize").value;
+ const iosCursor=+$("iosCursor").value;
+ const androidWidth=+$("androidWidth").value;
+ latest=`Thiết bị: ${model}\nDòng máy: ${brand}\n${names.map((n,i)=>n+": "+vals[i]).join("\n")}\nKích thước nút bắn: ${fire}%\niOS – Con trỏ trượt (mức tham khảo): ${iosCursor}\nAndroid – Độ rộng nhỏ nhất: ${androidWidth} dp`;
+ $("deviceLabel").textContent="Thiết bị: "+model+" • "+brand;
+ $("values").innerHTML=names.map((n,i)=>`<div class="result"><span>${n}</span><b>${vals[i]}</b></div>`).join("")+
+ `<div class="result"><span>Kích thước nút bắn</span><b>${fire}%</b></div>`+
+ `<div class="result"><span>iOS – Con trỏ trượt</span><b>${iosCursor}</b></div>`+
+ `<div class="result"><span>Android – Độ rộng nhỏ nhất</span><b>${androidWidth} dp</b></div>`;
+ $("output").classList.remove("hidden");
+}
+$("generate").onclick=make;$("again").onclick=make;
+$("copy").onclick=async()=>{try{await navigator.clipboard.writeText(latest);$("copy").textContent="ĐÃ SAO CHÉP";}catch{$("copy").textContent="Không sao chép được – hãy chọn và copy thủ công";}};
+$("brand").addEventListener("change",()=>{if(!$("model").value.trim())$("model").placeholder="Nhập tên máy thuộc dòng "+$("brand").value});
+
+const feedbackMessages={
+ nang:"Bạn thấy nặng tâm: thử tăng Tổng quan và Red Dot nhẹ khoảng 3 điểm, rồi test lại.",
+ lo:"Bạn thấy lố tâm: thử giảm Tổng quan và Red Dot nhẹ khoảng 3 điểm, rồi test lại.",
+ lac:"Bạn thấy lạc đạn: thử giảm nhẹ 2x/4x khoảng 2–3 điểm và kiểm tra lại cách kéo.",
+ vang:"FULL VÀNG! Nếu cảm giác ổn định, giữ bộ thông số hiện tại và tiếp tục kiểm tra thêm.",
+ truot:"Bạn thấy trượt địch: thử điều chỉnh tốc độ vuốt chậm hơn một mức và test lại.",
+ ngon:"Ngon quá 🤑! Bộ thông số hiện tại hợp cảm giác của bạn; hãy lưu lại để dùng thử tiếp."
+};
+document.querySelectorAll(".feedback-btn").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  document.querySelectorAll(".feedback-btn").forEach(b=>b.classList.remove("selected"));
+  btn.classList.add("selected");
+  const feel=btn.dataset.feel;
+  $("feedbackResult").textContent=feedbackMessages[feel];
+  try{localStorage.setItem("ff_sensitivity_feedback",feel)}catch{}
+ });
+});
+
+let selectedFeedback="";
+let nextSensitivityText="";
+const feedbackAdjustments={
+ nang:{label:"NẶNG TÂM",delta:[8,7,5,3,0,0],hint:"Tăng nhẹ độ nhạy để cảm giác vuốt thoáng hơn."},
+ lo:{label:"LỐ TÂM",delta:[-8,-7,-5,-3,0,0],hint:"Giảm nhẹ độ nhạy để dễ kiểm soát điểm dừng."},
+ lac:{label:"LẠC ĐẠN",delta:[-2,-2,-5,-6,-3,0],hint:"Tinh chỉnh nhẹ các ống ngắm; kiểm tra lại độ ổn định khi kéo."},
+ vang:{label:"FULL VÀNG",delta:[0,0,0,0,0,0],hint:"Giữ nguyên thông số vì bạn đang thấy phù hợp."},
+ truot:{label:"TRƯỢT ĐỊCH",delta:[4,4,2,0,0,0],hint:"Tăng nhẹ độ nhạy cơ bản để dễ bám chuyển động hơn."},
+ ngon:{label:"NGON QUÁ 🤑",delta:[0,0,0,0,0,0],hint:"Giữ nguyên thông số hiện tại."}
+};
+document.querySelectorAll(".feedback-btn").forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  document.querySelectorAll(".feedback-btn").forEach(b=>b.classList.remove("selected"));
+  btn.classList.add("selected");
+  selectedFeedback=btn.dataset.feel;
+  $("feedbackResult").textContent=feedbackMessages[selectedFeedback]+" Nhấn XÁC NHẬN để tạo bộ thông số tiếp theo.";
+  $("confirmFeedback").disabled=false;
+  $("nextSensitivity").classList.add("hidden");
+ });
+});
+$("confirmFeedback").onclick=()=>{
+ if(!selectedFeedback)return;
+ const adj=feedbackAdjustments[selectedFeedback];
+ const current=latest.match(/(Tổng quan|Red Dot|Ống ngắm 2x|Ống ngắm 4x|Ống ngắm súng ngắm|Nhìn xung quanh): \d+/g);
+ if(!current){$("feedbackResult").textContent="Bạn hãy tạo độ nhạy ban đầu trước, rồi chọn cảm nhận và xác nhận.";return;}
+ const names=["Tổng quan","Red Dot","Ống ngắm 2x","Ống ngắm 4x","Ống ngắm súng ngắm","Nhìn xung quanh"];
+ const old=names.map((n,i)=>{
+  const m=latest.match(new RegExp(n.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+": (\\d+)"));
+  return m?Number(m[1]):100;
+ });
+ const revised=old.map((v,i)=>Math.max(50,Math.min(200,v+adj.delta[i])));
+ const fire=+$("fireSize").value;
+ const iosCursor=+$("iosCursor").value;
+ const androidWidth=+$("androidWidth").value;
+ const modelMatch=latest.match(/Thiết bị: (.+)/);
+ const model=modelMatch?modelMatch[1]:"Thiết bị đã chọn";
+ nextSensitivityText=`Độ nhạy điều chỉnh sau khi test\nThiết bị: ${model}\nCảm nhận: ${adj.label}\n${names.map((n,i)=>n+": "+revised[i]).join("\n")}\nKích thước nút bắn: ${fire}%\niOS – Con trỏ trượt (mức tham khảo): ${iosCursor}\nAndroid – Độ rộng nhỏ nhất: ${androidWidth} dp`;
+ $("nextValues").innerHTML=names.map((n,i)=>`<div class="result"><span>${n}</span><b>${revised[i]}</b></div>`).join("")+
+ `<p class="muted">${adj.hint}</p><div class="result"><span>Kích thước nút bắn</span><b>${fire}%</b></div>`+
+ `<div class="result"><span>iOS – Con trỏ trượt</span><b>${iosCursor}</b></div>`+
+ `<div class="result"><span>Android – Độ rộng nhỏ nhất</span><b>${androidWidth} dp</b></div>`;
+ $("nextSensitivity").classList.remove("hidden");
+ $("feedbackResult").textContent="Đã tạo bộ độ nhạy điều chỉnh từ cảm nhận của bạn.";
+};
+$("copyNext").onclick=async()=>{
+ try{await navigator.clipboard.writeText(nextSensitivityText);$("copyNext").textContent="ĐÃ SAO CHÉP";}
+ catch{$("copyNext").textContent="Không sao chép được – hãy chọn và copy thủ công";}
+};
+
+</script></body></html>
