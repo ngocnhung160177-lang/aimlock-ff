@@ -1,0 +1,2 @@
+import {json,read,store} from "./_utils.mjs";
+export default async req=>{if(req.method!=="POST")return json({error:"Method not allowed"},405);const {key}=await read(req);if(typeof key!=="string"||!key.trim())return json({valid:false,error:"Vui lòng nhập key"},400);const keys=await store().get("keys",{type:"json"})||[];const found=keys.find(x=>x.code===key.trim()&&!x.revoked&&(x.exp===0||Date.now()<x.exp));return found?json({valid:true}):json({valid:false,error:"Key không hợp lệ hoặc đã hết hạn"},401)};

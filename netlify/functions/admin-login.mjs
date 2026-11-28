@@ -1,0 +1,2 @@
+import crypto from "node:crypto";import {json,read} from "./_utils.mjs";
+export default async req=>{if(req.method!=="POST")return json({error:"Method not allowed"},405);const {password}=await read(req);const expected=process.env.ADMIN_PASSWORD||"";if(!expected||password!==expected)return json({error:"Sai mật khẩu ADMIN"},401);const secret=process.env.ADMIN_TOKEN_SECRET;if(!secret)return json({error:"Chưa cấu hình ADMIN_TOKEN_SECRET trên Netlify"},500);return json({token:secret})};
