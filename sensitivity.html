@@ -93,9 +93,6 @@ function bindNumber(rangeId,numberId,outputId){
  number.addEventListener("change",()=>sync(number.value));
 }
 ["over","heavy"].forEach(id=>$(id).addEventListener("input",()=>$(id+"Val").value=$(id).value));
-bindNumber("fireSize","fireSizeNum","fireSizeVal");
-bindNumber("iosCursor","iosCursorNum","iosCursorVal");
-bindNumber("androidWidth","androidWidthNum","androidWidthVal");
 
 function deviceOffset(brand,model){
  const brandOffsets={"iPhone":0,"iPad":-2,"Samsung":2,"OPPO":1,"vivo":1,"Xiaomi":2,"Redmi":2,"Realme":1,"Huawei":0,"OnePlus":2,"Google Pixel":1,"Khác / tự nhập":0};
